@@ -1,0 +1,653 @@
+body {
+  margin: 0;
+  height: 100vh; /* طول الصفحة كله */
+  background: #e9eeea;
+  overflow: visible;
+}
+
+html{ 
+  scroll-behavior: smooth;
+}
+
+
+
+
+.background {
+  position: relative;      /* خلف كل شيء */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;  
+}
+
+::selection {
+  background-color: #00b300; /* أخضر */
+  color: #ffffff;             /* النص أبيض */
+}
+
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  z-index: 10;
+  flex-wrap: wrap;
+  transition: all 0.3s ease;
+  height: 70px; /* ارتفاع أصغر من النافبار */
+}
+
+.navbar .nav {
+    color: #30019c; /* اللون للرابط النشط */
+}
+
+
+.navbar .nav a,
+.navbar .name {
+  line-height: 60px; /* يجعل النصوص تتوسط النافبار عموديًا */
+  margin-top: 0;      /* شيل أي margin قديم */
+  margin-bottom: 0;
+  transition: color 0.3s ease;
+}
+
+.navbar.scrolled {
+  background-color: #111111c7; /* الخلفية تصبح بيضاء عند التمرير */
+  backdrop-filter: blur(10px);
+  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.062);
+  border-bottom: 4px solid rgba(17, 175, 104, 0.432);
+}
+
+.navbar.scrolled .nav a,
+.navbar.scrolled .name {
+    color: #ffffff;
+}
+.navbar.scrolled ,
+.navbar.scrolled .name {
+    color: #ffffff;
+}
+
+
+.navbar .name {
+  font-size: clamp(20px, 2vw, 19px);  
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+  text-decoration: none;
+  margin-top: 0rem ;
+  font-family: "Tajawal", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+  margin-left: 10rem;
+}
+
+.navbar img {
+  height: 9rem;       /* يصغر الصورة شوي */
+  width: auto;        /* يحافظ على نسبة العرض للارتفاع */
+  margin-top: -4.1rem;
+  align-items: end;
+  margin-right: -80rem;
+}
+
+
+.navbar .nav a{
+  font-size: clamp(17px, 2vw, 17px);
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+  margin-top: -1.5rem ;
+  margin-right: 45px ;
+  font-family: "Tajawal", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  gap: 30px;
+  transition: all 0.4s ease;
+}
+
+.navbar .nav a:hover{
+  color: rgb(3, 196, 3);
+}
+
+
+
+
+
+
+.ind h1{
+  color: rgb(3, 196, 3);
+  font-size: clamp(30px, 5vw, 30px);  
+}
+
+.ind p{
+  font-weight: 400;   
+}
+
+
+/* يضيف مسافة تحت النافبار تلقائياً */
+.content {
+  padding-top: 14rem;   /* ارتفاع تقريبي للنافبار (الصورة + الروابط) */
+  padding-right: 15rem;
+  display: flex;
+  justify-content: end;
+  align-items: end;
+  flex-direction: column; 
+  min-height: calc(100vh - 12rem);
+  text-align: end;
+  z-index: 10;
+  opacity: 0;                   /* بالبداية مخفي */
+  transform: translateY(50px);  /* نازل شوي */
+  transition: all 5s ease;    /* حركة ناعمة */
+}
+
+.content.show {
+  opacity: 1;                /* يبين */
+  transform: translateY(0);  /* يرجع مكانه الطبيعي */
+}
+
+.content h1{
+  font-size: clamp(30px, 5vw, 30px);  
+  font-family: "Tajawal", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+  color: rgb(2, 161, 2);
+
+}
+
+.content p{
+  font-size: clamp(22px, 2vw, 22px);  
+  color: rgb(15, 15, 15);
+  font-family: "Tajawal", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  margin-top: -15px;
+
+}
+
+.photo1{
+  height: 20rem;
+  width: auto;
+  align-items: start;
+  margin-left: 10rem;
+  margin-top: -70rem;
+  opacity: 0;                 /* بالبداية مخفية */
+  transform: translateY(50px); /* نازل شوي لتحت */
+  transition: all 3s ease;    /* حركة ناعمة */
+}
+
+/* class يضاف لتشغيل الأنيميشن */
+.photo1.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+.gallary{
+  margin-top: -52rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;                   /* بالبداية مخفي */
+  transform: translateY(50px);  /* نازل شوي */
+  transition: all 3s ease;    /* حركة ناعمة */
+
+}
+
+.gallary.show {
+  opacity: 1;                /* يبين */
+  transform: translateY(0);  /* يرجع مكانه الطبيعي */
+}
+
+
+.gallary h1{
+  font-size: clamp(45px, 8vw, 50px);  
+  font-family: "Tajawal", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+  color: linear-gradient(90deg, rgba(36, 120, 23, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(193, 237, 83, 1) 100%);  display: flex;
+  margin-bottom: 5rem;
+}
+
+.gallary p {
+  font-size: clamp(25px, 5vw, 20px);  
+  font-family: "Tajawal", sans-serif;
+  font-weight: 800;
+  margin-top: 10rem;
+  color: #d4e9dd;
+
+
+}
+
+
+.gradient-text {
+  background: #52FF0E;
+  background: linear-gradient(to left, #52FF0E 0%, #06FF8F 48%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* للمتصفحات الحديثة */
+  background-clip: text;
+  color: transparent;
+}
+
+
+.bg-gallary {
+  width: 100%;
+  height: auto;
+  z-index: -10;
+  margin-top: 15rem;
+  overflow: hidden; /* يخفي ما يتجاوز الحد */
+}
+
+
+.btn{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+}
+
+button {
+  background-color: #ffffff;
+  color: #111111;
+  font-size: clamp(15px, 3vw, 15px);  
+  font-family: "Tajawal", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+  width: 9rem;
+  height: 2.9em;
+  margin-top: 7rem;
+  border-radius: 11px;
+  transition: all 0.8s ease;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.151);
+  border: none;
+}
+
+button:hover {
+  cursor: pointer;
+  transform: scale(1.05);
+  background-color: #0f8852;
+  color: #ffffff;
+}
+
+
+.khdmat{
+  display: flex;
+  justify-content: end;
+  align-items: end;
+  text-align: end;
+  margin-top: 20rem;
+  flex-direction: column;
+  opacity: 0;                   /* بالبداية مخفي */
+  transform: translateY(50px);  /* نازل شوي */
+  transition: all 4s ease;    /* حركة ناعمة */
+
+}
+
+.khdmat.show {
+  opacity: 1;                /* يبين */
+  transform: translateY(0);  /* يرجع مكانه الطبيعي */
+}
+
+
+.khdmat h1{
+  font-size: clamp(32px, 6vw, 35px);  
+  font-family: "Tajawal", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+  color: rgb(2, 161, 2);
+  margin-right: 10rem;
+
+}
+
+.khdmat p {
+  font-family: "Tajawal", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  color: rgb(20, 20, 20);
+  margin-right: 10rem;
+  margin-top: -1rem;
+}
+
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  margin-top: -7rem;
+  font-size: clamp(15px, 3vw, 15px);  
+  font-family: "Tajawal", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-left: 13rem;
+  flex-direction: column;
+  opacity: 0;                   /* بالبداية مخفي */
+  transform: translatex(50px);  /* نازل شوي */
+  transition: all 7s ease;    /* حركة ناعمة */
+
+}
+
+.container.show {
+  opacity: 1;                /* يبين */
+  transform: translateY(0);  /* يرجع مكانه الطبيعي */
+}
+
+
+.item {
+  background-color: #ffffff;
+  backdrop-filter: blur(10px);
+  border-radius: 11px;
+  padding: 15px 15px;
+  margin-bottom: 15px;
+  margin-left: 15px;
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.151);
+  direction: rtl;
+  transition: all 0.8s ease;
+}
+
+
+.item:hover {
+  background-color: #f0f0f0;
+  transform: scale(1.04);
+  
+}
+
+.number {
+  border-radius: 6px;
+  padding: 5px 12px;
+  margin-left: 20px;
+  font-weight: bold;
+  color: #1f1f1f;
+}
+
+.text {
+  font-size: 16px;
+  color: #1f1f1f;
+  transition: all 0.8s ease;
+  margin-top: 5rem;
+}
+
+
+.item a {
+  text-decoration: none;
+  color: #1f1f1f;
+  width: 20rem;
+}
+.item a .text1 {
+  text-decoration: none;
+  color: #1f1f1f;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.foot {
+  background-color: #161616;
+  color: #ffffff;
+  font-family: "Tajawal", sans-serif;
+  direction: rtl;
+  padding: 4rem 4rem 1rem  ;
+  margin-top: 10rem;
+}
+
+.foot footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.section-links{
+  margin-right: 10rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.foot .تابعونا {
+  margin-left: -10rem;
+}
+
+.foot h3 {
+  font-size: 1.2rem;
+  color: #ffffff;
+  font-weight: 900;
+}
+
+.foot a {
+  color: #c2c2c2;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+  margin-top: 1rem;
+  margin-left: 1rem;
+}
+
+.foot a:hover {
+  color: #ffffff;
+}
+
+.foot i {
+  font-size: 1.4rem;
+  color: #ffffff;
+  transition: transform 0.8s ease;
+}
+
+.foot i:hover {
+  transform: scale(1.05);
+}
+
+.icons{
+   margin-top: 1.5rem;
+}
+
+.copyright{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 5rem;
+  opacity: 0.5;
+
+}
+
+
+.copyright .p2{
+  margin-right: 27rem;
+  margin-top: -0.2;
+}
+
+.copyright a{
+  margin-right: 2rem;
+  margin-top: 0.2rem;
+}
+
+
+
+
+
+
+
+/* قسم الاعلام */ 
+
+.body2{
+  margin: 0;
+  height: 100vh; /* طول الصفحة كله */
+  background: #ffffff;
+  overflow: scroll;
+  overflow-x: hidden;
+  width: 100vw;
+
+}
+
+
+.ealam{
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  text-align: center;
+  font-size: clamp(15px, 3vw, 15px);  
+  font-family: "Tajawal", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+  flex-wrap: wrap;
+}
+
+.ealam h1 {
+  margin-top: 2rem;
+  color: #00b300;
+  margin-bottom: 10rem;
+}
+.ealam p {
+  color: rgb(34, 34, 34);
+  font-weight: 700;
+
+
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+  .background{
+    width: 100vw;
+    height: 50vh;
+    object-fit: cover; /* يخلي الصورة تملأ الشاشة بشكل مرتب */
+
+  }
+  .navbar {
+    height: auto;
+    padding: 5px 10px;
+    flex-wrap: nowrap;   /* يمنع العناصر تنزل تحت */
+    justify-content: space-between; /* يوزع العناصر */  
+  }
+
+  .navbar .name {
+    margin-left: 0;
+    font-size: 8px;
+    margin-right: 7rem;
+  }
+
+  .navbar img {
+    height: 5rem;
+    margin: 0 auto;
+  }
+
+  .navbar .nav a {
+    margin-right: 0;
+    margin-left: 5px;
+    font-size: 9px;
+    margin-top: 0;
+    gap: 10;
+  }
+
+  .content {
+    padding: 5rem 1rem 2rem;
+    text-align: center;
+    align-items: center;
+  }
+
+  .content h1 {
+    font-size: 22px;
+  }
+  .content p{
+    font-size: 13px;  
+     margin-top: -15px;
+
+  }
+
+  .photo1 {
+    height: 12rem;
+    margin-left: 10rem;
+    margin-top: 2rem;
+  }
+
+  .gallary {
+    margin-top: -20rem;
+    padding: 0 1rem;
+    text-align: center;
+  }
+
+  .gallary h1 {
+    font-size: 28px;
+    margin-bottom: -5rem;
+  }
+  .gallary p {
+    font-size: 16px;
+  }
+
+  button{
+    margin-top: 2rem;
+  }
+
+  .bg-gallary {
+    width: 100%;
+    height: auto;
+    object-fit: cover; /* يخلي الصورة تملأ الشاشة بشكل مرتب */
+  }
+
+  .khdmat {
+    margin: 5rem 1rem 0;
+    text-align: center;
+    align-items: center;
+  }
+  .khdmat h1, .khdmat p {
+    margin-right: 0;
+  }
+
+  .container {
+    margin: 2rem auto;
+    width: 12rem;
+  }
+
+  .item {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .item a {
+    width: 22rem;
+    margin-top: -1.5rem;
+  }
+
+  .foot {
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+  .foot footer {
+    flex-direction: column;
+    align-items: center;
+  }
+  .section-links {
+    margin: 2rem 0;
+  }
+
+  .foot .تابعونا {
+    margin-left: 0;
+  }
+  .copyright {
+    flex-direction: column;
+    text-align: center;
+    margin-top: 2rem;
+  }
+  .copyright .p2 {
+    margin: 0;
+  }
+}
